@@ -15,6 +15,14 @@ ENTRY = (
 )
 
 
+def fridge_restock_note() -> str:
+    # The fridge's three 2030 jobs, in the order the line escalates:
+    # competent shopper, competent planner, quiet cheese enabler.
+    jobs = ("order groceries", "plan dinners", "quietly add shredded cheese")
+    assert all(job in ENTRY for job in jobs)
+    return " -> ".join(jobs)
+
+
 def check_entry() -> None:
     # Gate: UTF-8 text, 1-160 characters, one line, on-subject 2030.
     assert 1 <= len(ENTRY) <= 160
@@ -22,6 +30,7 @@ def check_entry() -> None:
     assert ENTRY.startswith("In 2030,")
     assert ENTRY.endswith("2 a.m.")
     assert "quietly add shredded cheese" in ENTRY
+    assert fridge_restock_note().endswith("shredded cheese")
 
 
 def main() -> None:
